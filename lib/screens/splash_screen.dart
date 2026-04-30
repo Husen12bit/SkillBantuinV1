@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'login_screen.dart';  // Ganti dengan login_screen
 import 'onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -16,7 +17,7 @@ class _SplashScreenState extends State<SplashScreen> {
     Timer(const Duration(seconds: 2), () {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const OnboardingScreen()),
+        MaterialPageRoute(builder: (_) => const OnboardingScreen()), // Ganti ke LoginScreen
       );
     });
   }
@@ -30,7 +31,7 @@ class _SplashScreenState extends State<SplashScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF4A6FFF), Color(0xFF6C8EFF)],
+            colors: [Color(0xFF2563EB), Color(0xFF1E40AF)], // Sesuaikan warna biru
           ),
         ),
         child: Column(
@@ -45,7 +46,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 shape: BoxShape.circle,
               ),
               child: const Icon(
-                Icons.handshake_outlined,
+                Icons.handshake_outlined, // Ganti icon agar lebih sesuai (handshake_outline juga ok)
                 size: 60,
                 color: Colors.white,
               ),
@@ -62,7 +63,7 @@ class _SplashScreenState extends State<SplashScreen> {
             ),
             const SizedBox(height: 12),
             const Text(
-              'Micro-Volunteering Marketplace',
+              'Platform Freelance Terpercaya', // Sesuaikan tagline
               style: TextStyle(
                 fontSize: 14,
                 color: Colors.white70,

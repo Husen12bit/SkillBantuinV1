@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../models/user_role.dart';
+import '../models/user_model.dart';
 import 'main_navigation_screen.dart';
 
 class RoleSelectionScreen extends StatelessWidget {
@@ -9,11 +9,11 @@ class RoleSelectionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF2563EB), Color(0xFF1E40AF)],
+            colors: const [Color(0xFF2563EB), Color(0xFF1E40AF)],
           ),
         ),
         child: SafeArea(
@@ -30,8 +30,11 @@ class RoleSelectionScreen extends StatelessWidget {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(30),
                   ),
-                  child: const Icon(Icons.work_outline,
-                      size: 60, color: Color(0xFF2563EB)),
+                  child: const Icon(
+                    Icons.work_outline,
+                    size: 60,
+                    color: Color(0xFF2563EB),
+                  ),
                 ),
                 const SizedBox(height: 32),
                 const Text(
@@ -53,13 +56,15 @@ class RoleSelectionScreen extends StatelessWidget {
                   style: TextStyle(fontSize: 16, color: Colors.white),
                 ),
                 const SizedBox(height: 20),
+                // Tombol Klien
                 ElevatedButton(
                   onPressed: () {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (context) => const MainNavigationScreen(
-                            userRole: UserRole.client),
+                          userRole: UserRole.client,  // SEKARANG BISA DIGUNAKAN
+                        ),
                       ),
                     );
                   },
@@ -68,40 +73,53 @@ class RoleSelectionScreen extends StatelessWidget {
                     foregroundColor: const Color(0xFF2563EB),
                     minimumSize: const Size(double.infinity, 55),
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16)),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
                   ),
-                  child: const Text('Klien - Cari Freelancer',
-                      style:
-                          TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  child: const Text(
+                    'Klien - Cari Freelancer',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
                 ),
                 const SizedBox(height: 16),
+                // Tombol Freelancer
                 OutlinedButton(
                   onPressed: () {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (context) => const MainNavigationScreen(
-                            userRole: UserRole.freelancer),
+                          userRole: UserRole.freelancer,  // SEKARANG BISA DIGUNAKAN
+                        ),
                       ),
                     );
                   },
                   style: OutlinedButton.styleFrom(
-                    backgroundColor: Colors.transparent,
                     foregroundColor: Colors.white,
                     side: const BorderSide(color: Colors.white),
                     minimumSize: const Size(double.infinity, 55),
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16)),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
                   ),
-                  child: const Text('Freelancer - Cari Proyek',
-                      style:
-                          TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  child: const Text(
+                    'Freelancer - Cari Proyek',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
                 ),
                 const SizedBox(height: 24),
                 TextButton(
-                  onPressed: () {},
-                  child: const Text('Belum punya akun? Daftar',
-                      style: TextStyle(color: Colors.white70)),
+                  onPressed: () {
+                    // Navigasi ke halaman register
+                    // Navigator.push(
+                    //   context,
+                    //   MaterialPageRoute(builder: (context) => const RegisterScreen()),
+                    // );
+                  },
+                  child: const Text(
+                    'Belum punya akun? Daftar',
+                    style: TextStyle(color: Colors.white70),
+                  ),
                 ),
                 const Spacer(),
               ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'role_selection_screen.dart';
+import 'login_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -86,7 +87,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
-                              builder: (_) => const RoleSelectionScreen()),
+                              builder: (_) => const LoginScreen()),
                         );
                       } else {
                         _pageController.nextPage(
@@ -111,7 +112,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
-                            builder: (_) => const RoleSelectionScreen()),
+                            builder: (_) => const LoginScreen()),
                       );
                     },
                     child: const Text(
